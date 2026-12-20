@@ -3,7 +3,7 @@
 var root=document.documentElement;
 function stored(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-var theme=stored('mido-theme')||'dark';
+var theme=stored('mido-theme')||'light';
 function applyTheme(){root.setAttribute('data-theme',theme);var b=document.getElementById('themeBtn');if(b)b.textContent=theme==='dark'?'☀️':'🌙';store('mido-theme',theme)}
 var lang=stored('mido-lang')||((navigator.language||'en').toLowerCase().indexOf('ar')===0?'ar':'en');
 function applyLang(){
@@ -45,5 +45,24 @@ if(meta){meta.setAttribute('data-en','Latest: '+(rel.tag_name||'')+(asset?' • 
 })
 .catch(function(){var meta=box.querySelector('.meta');if(meta){meta.textContent=lang==='ar'?'افتح صفحة الإصدارات للتحميل':'Open the releases page to download'}});
 });
+});
+})();
+
+/* MIDO refresh: SVG icons, reveal animation, screenshot lightbox */
+(function(){
+'use strict';
+var P={share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',bot:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="14" r="1" fill="currentColor"/><path d="M9 18h6"/>',vr:'<path d="M3 9a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5a3 3 0 0 1-3 3h-2.2a2 2 0 0 1-1.6-.8L12 13.5l-2.2 2.7a2 2 0 0 1-1.6.8H6a3 3 0 0 1-3-3Z"/><circle cx="8" cy="12" r="1" fill="currentColor"/><circle cx="16" cy="12" r="1" fill="currentColor"/>',phone:'<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/>',chat:'<path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/><path d="M8.5 11h7M8.5 14.5h4"/>',shield:'<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6Z"/><path d="m9 12 2 2 4-4"/>',zap:'<path d="M13 2 4 14h6l-1 8 9-12h-6Z"/>',file:'<path d="M6 2h8l4 4v16H6Z"/><path d="M14 2v4h4"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.5 4.5l1.5 1.5M18 18l1.5 1.5M19.5 4.5 18 6M6 18l-1.5 1.5"/>',moon:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',insta:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/>',down:'<path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/>'};
+function svg(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P[n]+'</svg>'}
+var MAP=[['📲','share'],['🤖','bot'],['🥽','vr'],['📱','phone'],['📸','camera'],['💬','chat'],['🛡️','shield'],['🛡','shield'],['⚡','zap'],['📄','file'],['☀️','sun'],['☀','sun'],['🌙','moon'],['🔎','search'],['🔍','search'],['📷','camera']];
+function iconFor(t){for(var i=0;i<MAP.length;i++){if(t.indexOf(MAP[i][0])>-1)return MAP[i][1]}return null}
+document.addEventListener('DOMContentLoaded',function(){
+document.querySelectorAll('.app-icon,.feature .ic').forEach(function(el){var n=iconFor(el.textContent||'');if(n)el.innerHTML=svg(n)});
+var tb=document.getElementById('themeBtn');
+function themeIcon(){if(!tb)return;tb.innerHTML=svg(document.documentElement.getAttribute('data-theme')==='dark'?'sun':'moon');tb.setAttribute('aria-label','Toggle theme')}
+themeIcon();if(tb)tb.addEventListener('click',function(){setTimeout(themeIcon,0)});
+var els=document.querySelectorAll('.card,.feature,.panel,.stat');
+els.forEach(function(el,i){el.classList.add('reveal');el.style.transitionDelay=(i%3*70)+'ms'});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(el){io.observe(el)})}else{els.forEach(function(el){el.classList.add('in')})}
+document.querySelectorAll('.shots img').forEach(function(img){img.loading='lazy';img.addEventListener('click',function(){var d=document.createElement('dialog');d.className='shot-dialog';d.innerHTML='<img alt="">';d.querySelector('img').src=img.src;d.querySelector('img').alt=img.alt||'';d.addEventListener('click',function(){d.close();d.remove()});document.body.appendChild(d);if(d.showModal)d.showModal()})});
 });
 })();
