@@ -93,7 +93,7 @@ var slug=(location.pathname.match(/apps\/([a-z-]+)\.html/)||[])[1]||'';
 var base=location.pathname.indexOf('/apps/')>-1?'../':'./';
 var FALL={
 'mido-share':{repo:'mido-share',version:'7.0',size:'8.7 MB',date:'2026-12-17',downloads:6,notes:'Mido Share 7.0\n- MIDO STUDIO logo at startup\n- Latest Mido Share APK, built automatically from main.'},
-'mido-ai':{repo:'MIDO-AI',version:'v20',size:'56.4 MB',date:'2026-12-20',downloads:42,notes:'Automatic build from main branch.\n\nInstall: MidoAI-v20.apk (newest) — older versions are kept for rollback.'},
+'mido-ai':{repo:'MIDO-AI',version:'v21',size:'56.4 MB',date:'2026-12-21',downloads:42,notes:'Automatic build from main branch.\n\nInstall: MidoAI-v21.apk (newest) — older versions are kept for rollback.'},
 'mido-vr-pro':{repo:'Mido-vr-pro',version:'v1.7.0',size:'22.9 MB',date:'2026-12-21',downloads:null,notes:'MIDO VR 1.7.0\n- New character face (MIDO original)\n- Smoother movement and shooting\n- Auto-published by GitHub Actions'}};
 var HOW={
 'mido-share':[['Download the APK from this page and allow installation from your browser if Android asks.','حمّل ملف APK من هذه الصفحة واسمح بالتثبيت من المتصفح إذا طلب أندرويد ذلك.'],['Open Mido Share on both phones and connect them to the same Wi-Fi, or turn on the hotspot in the app.','افتح Mido Share في الهاتفين واربطهما بنفس Wi-Fi أو فعّل نقطة الاتصال داخل التطبيق.'],['On the sending phone choose the files, photos, videos or apps you want to share.','في هاتف الإرسال اختر الملفات أو الصور أو الفيديوهات أو التطبيقات التي تريد مشاركتها.'],['Select the receiving phone from the list and accept the transfer on the other phone.','اختر الهاتف المستقبل من القائمة واقبل عملية النقل في الهاتف الآخر.'],['Wait for the progress bar to finish; received files are saved on the phone and can be opened from the app.','انتظر انتهاء شريط التقدم؛ تُحفظ الملفات المستلمة في الهاتف ويمكن فتحها من التطبيق.'],['Use the language setting to switch between Arabic and English at any time.','استعمل إعداد اللغة للتبديل بين العربية والإنجليزية في أي وقت.']],
@@ -192,8 +192,10 @@ function addExtras(){
 document.addEventListener('DOMContentLoaded',function(){
  fixButtons();addGithubBtn();fixShots();vrIcon();addExtras();applyRelease();fetchRelease();
  setTimeout(function(){fixButtons();addGithubBtn();fixShots();vrIcon();applyRelease()},700);
- setTimeout(function(){applyRelease()},2600);
+ [2600,5000,9000].forEach(function(t){setTimeout(applyRelease,t)});
  var lb=document.getElementById('langBtn');
  if(lb)lb.addEventListener('click',function(){setTimeout(function(){document.querySelectorAll('.app-extra,.insta-wide,#leaderboard').forEach(bi);applyRelease()},60)});
 });
 })();
+
+(function(){var F={'Mido-share':['7.0','8.7 MB'],'mido-share':['7.0','8.7 MB'],'MIDO-AI':['v21','56.4 MB'],'Mido-vr-pro':['v1.7.0','22.9 MB']};function apply(card,v,s,url){var a=card.querySelector('[data-field="version"]'),b=card.querySelector('[data-field="size"]');if(a)a.textContent=v;if(b)b.textContent=s;var d=card.querySelector('a[href*="releases"]');if(d&&url)d.href=url}document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('article[data-repo]').forEach(function(card){var repo=card.getAttribute('data-repo'),f=F[repo];if(f)apply(card,f[0],f[1]);fetch('https://api.github.com/repos/mido-mb/'+repo+'/releases/latest').then(function(r){return r.json()}).then(function(rel){var as=(rel.assets||[]).filter(function(x){return /\.apk$/i.test(x.name)});if(!as.length)return;as.sort(function(x,y){return new Date(y.created_at)-new Date(x.created_at)});var a=as[0],m=(a.name+' '+rel.name+' '+rel.tag_name).match(/v?(\d+(?:\.\d+)+|\d+)/i);apply(card,m?('v'+m[1].replace(/^v/i,'')):rel.tag_name,(a.size/1048576).toFixed(1)+' MB',a.browser_download_url)}).catch(function(){})})})})();
