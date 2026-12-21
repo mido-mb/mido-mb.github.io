@@ -112,7 +112,7 @@ function applyRelease(){
  set('downloads',relData.downloads==null?'—':String(relData.downloads));
  var st=box.querySelector('[data-status]')||box.querySelector('.meta');
  if(st){st.setAttribute('data-en','Latest release ready to download');st.setAttribute('data-ar','أحدث إصدار جاهز للتحميل');st.textContent=lang()==='ar'?'أحدث إصدار جاهز للتحميل':'Latest release ready to download'}
- var wn=document.querySelector('.whatsnew');if(wn&&relData.notes)wn.textContent=relData.notes;
+ var db=box.querySelector('.dl-btn');if(db&&relData.url)db.href=relData.url;var wn=document.querySelector('.whatsnew');if(wn&&relData.notes)wn.textContent=relData.notes;
 }
 function fetchRelease(){
  if(!relData)return;
@@ -124,7 +124,7 @@ function fetchRelease(){
   assets.sort(function(a,b){return new Date(b.created_at)-new Date(a.created_at)});
   var a=assets[0];
   var m=(a.name+' '+rel.name+' '+rel.tag_name).match(/v?(\d+(?:\.\d+)+|\d+)/i);
-  relData={repo:relData.repo,version:m?('v'+m[1].replace(/^v/i,'')):rel.tag_name,size:(a.size/1048576).toFixed(1)+' MB',date:a.created_at||rel.published_at,downloads:assets.reduce(function(s,x){return s+(x.download_count||0)},0),notes:rel.body||relData.notes};
+  relData={repo:relData.repo,version:m?('v'+m[1].replace(/^v/i,'')):rel.tag_name,size:(a.size/1048576).toFixed(1)+' MB',date:a.created_at||rel.published_at,downloads:assets.reduce(function(s,x){return s+(x.download_count||0)},0),notes:rel.body||relData.notes,url:a.browser_download_url};
   applyRelease();
  }).catch(function(){applyRelease()});
 }
