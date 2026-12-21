@@ -137,3 +137,13 @@ footer a.soc-ic svg{width:22px;height:22px}
 
 .hero .actions{width:100%;max-width:560px}
 .hero .actions .btn,.hero .actions .btn.insta-wide{flex:1 1 0!important;min-width:0!important;width:auto}
+
+html,body{overflow-x:hidden}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.app-search{width:100%;max-width:520px;padding:14px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px;margin:6px 0 18px}
+.show-panel{text-align:center}
+.show-img{width:min(300px,86%);aspect-ratio:9/16;object-fit:cover;object-position:top;border-radius:22px;border:1px solid var(--line);transition:opacity .4s}
+.show-dots{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.show-dots button{width:12px;height:12px;border-radius:50%;border:0;background:#c7d6ea;cursor:pointer;padding:0}
+.show-dots button.on{background:var(--cyan);transform:scale(1.25)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
