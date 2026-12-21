@@ -153,7 +153,7 @@ function fixButtons(){
   if(/\/releases\/?$/.test(a.getAttribute('href')||''))a.remove();
  });
 }
-function fixShots(){
+function addGithubBtn(){var box=document.querySelector('.download-box .actions');if(box&&slug&&!box.querySelector('a[href*="github.com/mido-mb/"]')){var repo=(FALL[slug]||{}).repo;if(repo){var a=document.createElement('a');a.className='btn';a.href='https://github.com/mido-mb/'+repo;a.target='_blank';a.rel='noopener';a.innerHTML='<img class="gh-logo" src="'+GH+'" alt="GitHub"><span>GitHub</span>';box.appendChild(a)}}}function fixShots(){
  document.querySelectorAll('.shots img,.gallery img').forEach(function(img){
   var s=img.getAttribute('src')||'';
   if(/^https?:\/\//.test(s)&&s.indexOf('mido-mb.github.io')<0){var f=img.closest('figure')||img;f.remove()}
@@ -190,8 +190,8 @@ function addExtras(){
  if(sh)sh.addEventListener('click',function(){var data={title:document.title,url:location.href};if(navigator.share)navigator.share(data).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(function(){sh.querySelector('span').textContent=lang()==='ar'?'تم نسخ الرابط ✓':'Link copied ✓'})});
 }
 document.addEventListener('DOMContentLoaded',function(){
- fixButtons();fixShots();vrIcon();addExtras();applyRelease();fetchRelease();
- setTimeout(function(){fixButtons();fixShots();vrIcon();applyRelease()},700);
+ fixButtons();addGithubBtn();fixShots();vrIcon();addExtras();applyRelease();fetchRelease();
+ setTimeout(function(){fixButtons();addGithubBtn();fixShots();vrIcon();applyRelease()},700);
  setTimeout(function(){applyRelease()},2600);
  var lb=document.getElementById('langBtn');
  if(lb)lb.addEventListener('click',function(){setTimeout(function(){document.querySelectorAll('.app-extra,.insta-wide,#leaderboard').forEach(bi);applyRelease()},60)});
