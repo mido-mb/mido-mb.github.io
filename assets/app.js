@@ -80,3 +80,120 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 
 /* Screenshots gallery v2 (visible, eager) */
 document.addEventListener('DOMContentLoaded',function(){var slug=location.pathname.split('/').pop().replace('.html','');var hero=document.querySelector('.app-hero');if(!hero)return;document.querySelectorAll('.shots').forEach(function(b){var s=b.closest('section');if(s)s.remove()});var urls=[];if(slug==='mido-ai')urls.push('https://raw.githubusercontent.com/mido-mb/MIDO-AI/main/public/assets/aistudio/Screenshot_20261218-214602_353bb8f1.png');for(var i=1;i<=6;i++)urls.push('../assets/screens/'+slug+'/'+i+'.png');var sec=document.createElement('section');sec.className='section';sec.innerHTML='<div class="section-head"><h2>Screenshots</h2><p>Real app screens</p></div><div class="shots"></div>';var box=sec.querySelector('.shots');urls.forEach(function(u,idx){var fig=document.createElement('figure');var img=document.createElement('img');img.alt=slug+' screenshot '+(idx+1);img.loading='eager';img.onerror=function(){fig.remove();if(!box.children.length)sec.remove()};img.src=u;fig.appendChild(img);box.appendChild(fig)});hero.after(sec)});
+
+/* MIDO update extras */
+(function(){
+'use strict';
+var GH='https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png';
+var IG='<svg class="ig-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>';
+function lang(){return document.documentElement.lang==='ar'?'ar':'en'}
+function bi(el){var l=lang();el.querySelectorAll('[data-en]').forEach(function(n){n.textContent=l==='ar'?n.getAttribute('data-ar'):n.getAttribute('data-en')})}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+var slug=(location.pathname.match(/apps\/([a-z-]+)\.html/)||[])[1]||'';
+var base=location.pathname.indexOf('/apps/')>-1?'../':'./';
+var FALL={
+'mido-share':{repo:'mido-share',version:'7.0',size:'8.7 MB',date:'2026-12-17',downloads:6,notes:'Mido Share 7.0\n- MIDO STUDIO logo at startup\n- Latest Mido Share APK, built automatically from main.'},
+'mido-ai':{repo:'MIDO-AI',version:'v20',size:'56.4 MB',date:'2026-12-20',downloads:42,notes:'Automatic build from main branch.\n\nInstall: MidoAI-v20.apk (newest) — older versions are kept for rollback.'},
+'mido-vr-pro':{repo:'Mido-vr-pro',version:'v1.7.0',size:'22.9 MB',date:'2026-12-21',downloads:null,notes:'MIDO VR 1.7.0\n- New character face (MIDO original)\n- Smoother movement and shooting\n- Auto-published by GitHub Actions'}};
+var HOW={
+'mido-share':[['Download the APK from this page and allow installation from your browser if Android asks.','حمّل ملف APK من هذه الصفحة واسمح بالتثبيت من المتصفح إذا طلب أندرويد ذلك.'],['Open Mido Share on both phones and connect them to the same Wi-Fi, or turn on the hotspot in the app.','افتح Mido Share في الهاتفين واربطهما بنفس Wi-Fi أو فعّل نقطة الاتصال داخل التطبيق.'],['On the sending phone choose the files, photos, videos or apps you want to share.','في هاتف الإرسال اختر الملفات أو الصور أو الفيديوهات أو التطبيقات التي تريد مشاركتها.'],['Select the receiving phone from the list and accept the transfer on the other phone.','اختر الهاتف المستقبل من القائمة واقبل عملية النقل في الهاتف الآخر.'],['Wait for the progress bar to finish; received files are saved on the phone and can be opened from the app.','انتظر انتهاء شريط التقدم؛ تُحفظ الملفات المستلمة في الهاتف ويمكن فتحها من التطبيق.'],['Use the language setting to switch between Arabic and English at any time.','استعمل إعداد اللغة للتبديل بين العربية والإنجليزية في أي وقت.']],
+'mido-ai':[['Download the APK from this page and allow installation from your browser if Android asks.','حمّل ملف APK من هذه الصفحة واسمح بالتثبيت من المتصفح إذا طلب أندرويد ذلك.'],['Open MIDO AI and start a new chat from the main screen.','افتح MIDO AI وابدأ محادثة جديدة من الشاشة الرئيسية.'],['Type your question in Arabic or English, or use the microphone to speak.','اكتب سؤالك بالعربية أو الإنجليزية، أو استعمل الميكروفون للتحدث.'],['Choose a character, open the library for saved chats, and try Ideas and Tools for ready-made help.','اختر شخصية، وافتح المكتبة للمحادثات المحفوظة، وجرّب الأفكار والأدوات للمساعدة الجاهزة.'],['In Settings change language, appearance and voice options to what suits you.','من الإعدادات غيّر اللغة والمظهر وخيارات الصوت حسب ما يناسبك.'],['Update from inside the app when a new version is announced, or download the newest APK here.','حدّث من داخل التطبيق عند إعلان إصدار جديد، أو حمّل أحدث APK من هنا.']],
+'mido-vr-pro':[['Download the APK from this page and allow installation from your browser if Android asks.','حمّل ملف APK من هذه الصفحة واسمح بالتثبيت من المتصفح إذا طلب أندرويد ذلك.'],['Open Mido VR Pro and choose a scene or game from the menu.','افتح Mido VR Pro واختر مشهدا أو لعبة من القائمة.'],['Put the phone into a simple VR headset and adjust the lenses until the picture is clear.','ضع الهاتف داخل نظارة VR بسيطة واضبط العدسات حتى تصبح الصورة واضحة.'],['Look around to aim and use touch or a controller to move and shoot.','انظر حولك للتصويب واستعمل اللمس أو يد التحكم للحركة وإطلاق النار.'],['Send your best score to @midou.____.mb on Instagram to appear on the leaderboard below.','أرسل أفضل نتيجة لك إلى @midou.____.mb على إنستغرام لتظهر في لوحة الصدارة أسفل الصفحة.'],['Take a short break every 20 minutes and switch language between Arabic and English in the app.','خذ استراحة قصيرة كل 20 دقيقة وبدّل اللغة بين العربية والإنجليزية داخل التطبيق.']]};
+var FAQ=[['Is the app free?','هل التطبيق مجاني؟','Yes, all MIDO STUDIO apps are free to download from this page.','نعم، كل تطبيقات MIDO STUDIO مجانية للتحميل من هذه الصفحة.'],['Does it support Arabic and English?','هل يدعم العربية والإنجليزية؟','Yes, every app supports both Arabic and English.','نعم، كل تطبيق يدعم العربية والإنجليزية معا.'],['How do I update?','كيف أحدّث التطبيق؟','Download the newest APK from this page, or update from inside the app when available. Your data stays on your phone.','حمّل أحدث APK من هذه الصفحة، أو حدّث من داخل التطبيق عند توفر ذلك. بياناتك تبقى في هاتفك.'],['Is the APK safe?','هل ملف APK آمن؟','The APK is built automatically from the official MIDO STUDIO GitHub repository linked on this page.','يُبنى ملف APK تلقائيا من مستودع MIDO STUDIO الرسمي على GitHub المرتبط في هذه الصفحة.']];
+var relData=FALL[slug]||null;
+function fmtDate(d){try{return new Date(d).toLocaleDateString(lang()==='ar'?'ar-DZ':'en-GB',{year:'numeric',month:'short',day:'numeric'})}catch(e){return d}}
+function applyRelease(){
+ if(!relData)return;
+ var box=document.querySelector('[data-repo]');if(!box)return;
+ function set(f,v){var n=box.querySelector('[data-field="'+f+'"]');if(n&&v)n.textContent=v}
+ set('version',relData.version);set('size',relData.size);set('date',fmtDate(relData.date));
+ var meta=box.querySelector('.dl-meta');
+ if(meta&&!meta.querySelector('[data-field="downloads"]')){var d=document.createElement('div');d.innerHTML='<b data-field="downloads">—</b><span data-en="Downloads" data-ar="التحميلات">Downloads</span>';meta.appendChild(d);bi(d)}
+ set('downloads',relData.downloads==null?'—':String(relData.downloads));
+ var st=box.querySelector('[data-status]')||box.querySelector('.meta');
+ if(st){st.setAttribute('data-en','Latest release ready to download');st.setAttribute('data-ar','أحدث إصدار جاهز للتحميل');st.textContent=lang()==='ar'?'أحدث إصدار جاهز للتحميل':'Latest release ready to download'}
+ var wn=document.querySelector('.whatsnew');if(wn&&relData.notes)wn.textContent=relData.notes;
+}
+function fetchRelease(){
+ if(!relData)return;
+ fetch('https://api.github.com/repos/mido-mb/'+relData.repo+'/releases/latest',{headers:{'Accept':'application/vnd.github+json'}})
+ .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+ .then(function(rel){
+  var assets=(rel.assets||[]).filter(function(a){return /\.apk$/i.test(a.name)});
+  if(!assets.length)return;
+  assets.sort(function(a,b){return new Date(b.created_at)-new Date(a.created_at)});
+  var a=assets[0];
+  var m=(a.name+' '+rel.name+' '+rel.tag_name).match(/v?(\d+(?:\.\d+)+|\d+)/i);
+  relData={repo:relData.repo,version:m?('v'+m[1].replace(/^v/i,'')):rel.tag_name,size:(a.size/1048576).toFixed(1)+' MB',date:a.created_at||rel.published_at,downloads:assets.reduce(function(s,x){return s+(x.download_count||0)},0),notes:rel.body||relData.notes};
+  applyRelease();
+ }).catch(function(){applyRelease()});
+}
+function fixButtons(){
+ document.querySelectorAll('a[href*="instagram.com"]').forEach(function(a){
+  var inFooter=!!a.closest('footer');
+  var inDownload=!!a.closest('.download-box');
+  var inBoard=!!a.closest('#leaderboard');
+  var inNav=!!a.closest('.nav');
+  a.classList.remove('insta-icon-only');
+  if(inFooter){a.classList.add('soc-ic');a.innerHTML=IG;a.setAttribute('aria-label','Instagram');return}
+  if(inNav){a.innerHTML=IG+'<span>Instagram</span>';return}
+  if(inBoard){a.classList.add('btn','primary');a.innerHTML=IG+'<span data-en="Submit your score" data-ar="أرسل نتيجتك">Submit your score</span>';var sib=a.nextElementSibling;if(sib&&/Submit your score/.test(sib.textContent))sib.style.display='none';bi(a);return}
+  if(inDownload){a.classList.add('btn','insta');a.innerHTML=IG+'<span>Instagram</span>';return}
+  a.classList.add('btn','insta','insta-wide');
+  a.innerHTML=IG+'<span data-en="Follow on Instagram" data-ar="تابعنا على إنستغرام">Follow on Instagram</span>';bi(a);
+ });
+ document.querySelectorAll('a[href*="github.com"]').forEach(function(a){
+  if(a.closest('footer')){a.classList.add('soc-ic');a.innerHTML='<img src="'+GH+'" alt="GitHub">';a.setAttribute('aria-label','GitHub');return}
+  if(a.classList.contains('btn')||a.closest('.nav')){
+   var label=a.textContent.trim()||'GitHub';
+   if(!a.querySelector('img.gh-logo'))a.innerHTML='<img class="gh-logo" src="'+GH+'" alt="GitHub"><span>'+esc(label)+'</span>';
+  }
+ });
+ document.querySelectorAll('.download-box .actions a').forEach(function(a){
+  if(/\/releases\/?$/.test(a.getAttribute('href')||''))a.remove();
+ });
+}
+function fixShots(){
+ document.querySelectorAll('.shots img,.gallery img').forEach(function(img){
+  var s=img.getAttribute('src')||'';
+  if(/^https?:\/\//.test(s)&&s.indexOf('mido-mb.github.io')<0){var f=img.closest('figure')||img;f.remove()}
+ });
+ var secs=document.querySelectorAll('section.shots');
+ secs.forEach(function(s,i){if(i>0)s.remove()});
+}
+function vrIcon(){
+ var src=base+'assets/80257_14_8qva.png';
+ document.querySelectorAll('a[href*="mido-vr-pro"] img,.app-hero img').forEach(function(img){img.src=src});
+ if(slug==='mido-vr-pro'){var h=document.querySelector('.app-hero .app-icon');if(h&&!h.querySelector('img'))h.innerHTML='<img src="'+src+'" alt="Mido VR Pro">'}
+}
+function addExtras(){
+ if(!slug||!HOW[slug])return;
+ var main=document.querySelector('main');if(!main||document.querySelector('.app-extra'))return;
+ var lead=document.querySelector('.app-hero .lead');
+ if(lead&&!document.querySelector('.lang-badge')){var b=document.createElement('div');b.className='lang-badge';b.textContent='🌐 Supports Arabic and English • يدعم العربية والإنجليزية';lead.after(b)}
+ var wrap=document.createElement('div');
+ var steps=HOW[slug].map(function(s){return '<li><span data-en="'+esc(s[0])+'" data-ar="'+esc(s[1])+'">'+esc(s[0])+'</span></li>'}).join('');
+ var faq=FAQ.map(function(f){return '<details><summary><span data-en="'+esc(f[0])+'" data-ar="'+esc(f[1])+'">'+esc(f[0])+'</span></summary><p data-en="'+esc(f[2])+'" data-ar="'+esc(f[3])+'">'+esc(f[2])+'</p></details>'}).join('');
+ wrap.innerHTML=
+ '<section class="app-extra howto"><div class="section-head"><div><p class="eyebrow" data-en="📖 Guide" data-ar="📖 دليل">📖 Guide</p><h2 data-en="How to use" data-ar="كيفية الاستعمال">How to use</h2></div></div><ol>'+steps+'</ol></section>'+
+ '<section class="app-extra"><div class="section-head"><div><p class="eyebrow" data-en="🆕 Updates" data-ar="🆕 التحديثات">🆕 Updates</p><h2 data-en="What\'s new" data-ar="أخبار التحديثات">What\'s new</h2></div></div><div class="panel whatsnew"></div></section>'+
+ '<section class="app-extra"><div class="section-head"><div><p class="eyebrow" data-en="⭐ Rating" data-ar="⭐ التقييم">⭐ Rating</p><h2 data-en="Rate this app" data-ar="قيّم هذا التطبيق">Rate this app</h2></div></div><div class="panel"><div class="rate-stars" role="radiogroup" aria-label="Rating">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-rate="'+n+'" aria-label="'+n+'">★</button>'}).join('')+'</div><p class="rate-msg sub" data-en="Tap a star to rate. Your rating is saved on this device." data-ar="اضغط نجمة للتقييم. يُحفظ تقييمك في هذا الجهاز.">Tap a star to rate. Your rating is saved on this device.</p><button type="button" class="btn primary share-btn">↗ <span data-en="Share" data-ar="مشاركة">Share</span></button></div></section>'+
+ '<section class="app-extra faq"><div class="section-head"><div><p class="eyebrow" data-en="❓ FAQ" data-ar="❓ أسئلة">❓ FAQ</p><h2 data-en="Frequently asked questions" data-ar="أسئلة شائعة">Frequently asked questions</h2></div></div>'+faq+'</section>';
+ var anchor=document.querySelector('#leaderboard')||document.querySelector('.back');
+ if(anchor)anchor.before(wrap);else main.appendChild(wrap);
+ bi(wrap);
+ var saved=0;try{saved=+localStorage.getItem('mido-rate-'+slug)||0}catch(e){}
+ function paint(n){wrap.querySelectorAll('[data-rate]').forEach(function(btn){btn.classList.toggle('on',+btn.getAttribute('data-rate')<=n)})}
+ paint(saved);
+ wrap.querySelectorAll('[data-rate]').forEach(function(btn){btn.addEventListener('click',function(){var n=+btn.getAttribute('data-rate');paint(n);try{localStorage.setItem('mido-rate-'+slug,n)}catch(e){}var m=wrap.querySelector('.rate-msg');m.textContent=(lang()==='ar'?'شكرا! تقييمك: ':'Thanks! Your rating: ')+n+'/5 ★'})});
+ var sh=wrap.querySelector('.share-btn');
+ if(sh)sh.addEventListener('click',function(){var data={title:document.title,url:location.href};if(navigator.share)navigator.share(data).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(function(){sh.querySelector('span').textContent=lang()==='ar'?'تم نسخ الرابط ✓':'Link copied ✓'})});
+}
+document.addEventListener('DOMContentLoaded',function(){
+ fixButtons();fixShots();vrIcon();addExtras();applyRelease();fetchRelease();
+ setTimeout(function(){fixButtons();fixShots();vrIcon();applyRelease()},700);
+ setTimeout(function(){applyRelease()},2600);
+ var lb=document.getElementById('langBtn');
+ if(lb)lb.addEventListener('click',function(){setTimeout(function(){document.querySelectorAll('.app-extra,.insta-wide,#leaderboard').forEach(bi);applyRelease()},60)});
+});
+})();
