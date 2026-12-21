@@ -134,3 +134,6 @@ footer a.soc-ic svg{width:22px;height:22px}
 .app-icon img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:inherit;display:block}
 .card .app-icon{width:72px;height:72px;flex:none}
 .app-hero .app-icon{width:104px;height:104px}
+
+.hero .actions{width:100%;max-width:560px}
+.hero .actions .btn,.hero .actions .btn.insta-wide{flex:1 1 0!important;min-width:0!important;width:auto}
