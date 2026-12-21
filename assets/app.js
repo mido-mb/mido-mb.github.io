@@ -144,7 +144,7 @@ function fixButtons(){
  });
  document.querySelectorAll('a[href*="github.com"]').forEach(function(a){
   if(a.closest('footer')){a.classList.add('soc-ic');a.innerHTML='<img src="'+GH+'" alt="GitHub">';a.setAttribute('aria-label','GitHub');return}
-  if(a.classList.contains('btn')||a.closest('.nav')){
+  if((a.classList.contains('btn')&&a.textContent.trim()==='GitHub')||a.closest('.nav')){
    var label=a.textContent.trim()||'GitHub';
    if(!a.querySelector('img.gh-logo'))a.innerHTML='<img class="gh-logo" src="'+GH+'" alt="GitHub"><span>'+esc(label)+'</span>';
   }
