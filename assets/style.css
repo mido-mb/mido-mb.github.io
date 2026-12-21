@@ -125,3 +125,12 @@ footer a.soc-ic svg{width:22px;height:22px}
 .howto li::before{content:counter(step);flex:none;width:34px;height:34px;border-radius:50%;background:var(--grad);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
 .whatsnew{white-space:pre-line;color:var(--muted);line-height:1.8}
 .app-extra{padding:26px 0 6px}
+
+.hero .actions{display:flex;gap:12px;flex-wrap:nowrap;max-width:560px}
+.hero .actions .btn{flex:1 1 0;min-width:0;min-height:56px;justify-content:center;text-align:center;padding:14px 10px}
+.hero .actions .btn.insta-wide{order:-1;min-width:0}
+@media(max-width:640px){.hero .actions .btn{font-size:14px;padding:13px 6px}}
+.app-icon{overflow:hidden}
+.app-icon img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:inherit;display:block}
+.card .app-icon{width:72px;height:72px;flex:none}
+.app-hero .app-icon{width:104px;height:104px}
