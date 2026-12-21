@@ -163,7 +163,7 @@ function addGithubBtn(){var box=document.querySelector('.download-box .actions')
 }
 function vrIcon(){
  var src=base+'assets/80257_14_8qva.png';
- document.querySelectorAll(slug==='mido-vr-pro'?'.app-hero img':'a[href$="apps/mido-vr-pro.html"] img').forEach(function(img){img.src=src});
+ document.querySelectorAll(slug==='mido-vr-pro'?'.app-hero img':'article[data-repo="Mido-vr-pro"] .app-icon img').forEach(function(img){img.src=src});
  if(slug==='mido-vr-pro'){var h=document.querySelector('.app-hero .app-icon');if(h&&!h.querySelector('img'))h.innerHTML='<img src="'+src+'" alt="Mido VR Pro">'}
 }
 function addExtras(){
