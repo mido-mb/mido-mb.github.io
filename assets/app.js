@@ -66,3 +66,6 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 document.querySelectorAll('.shots img').forEach(function(img){img.loading='lazy';img.addEventListener('click',function(){var d=document.createElement('dialog');d.className='shot-dialog';d.innerHTML='<img alt="">';d.querySelector('img').src=img.src;d.querySelector('img').alt=img.alt||'';d.addEventListener('click',function(){d.close();d.remove()});document.body.appendChild(d);if(d.showModal)d.showModal()})});
 });
 })();
+
+/* Real app launcher icons (not emoji) before each app */
+(function(){'use strict';var ICONS={'Mido-share':'Mido Share','MIDO-AI':'MIDO AI','Mido-vr-pro':'Mido VR Pro'};document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.app-icon').forEach(function(el){var box=el.closest('[data-repo]');var repo=box?box.getAttribute('data-repo'):null;if(!repo||!ICONS[repo])return;var img=document.createElement('img');img.src='https://raw.githubusercontent.com/mido-mb/'+repo+'/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png';img.alt=ICONS[repo]+' app icon';img.width=192;img.height=192;img.loading='lazy';el.textContent='';el.appendChild(img)})})})();
