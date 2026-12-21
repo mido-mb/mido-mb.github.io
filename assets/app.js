@@ -213,3 +213,5 @@ document.addEventListener('DOMContentLoaded',function(){
 });})();
 
 (function(){function fix(){var p=location.pathname,v=p.indexOf('mido-ai')>-1?'v21':p.indexOf('mido-share')>-1?'7.0':p.indexOf('mido-vr')>-1?'1.8.0':null;if(!v)return;document.querySelectorAll('b,strong,span,div').forEach(function(el){if(el.children.length===0&&el.textContent.trim()==='apk-latest')el.textContent=v;});}document.addEventListener('DOMContentLoaded',function(){fix();setInterval(fix,700);});})();
+
+(function(){var M={'Mido-share':'Latest: 7.0 • 8.7 MB','MIDO-AI':'Latest: v21 • 56.4 MB','Mido-vr-pro':'Latest: 1.8.0 • 22.9 MB'};function f(){document.querySelectorAll('article[data-repo]').forEach(function(c){var m=M[c.getAttribute('data-repo')];if(!m)return;var el=c.querySelector('.meta');if(el&&el.textContent!==m)el.textContent=m;});}document.addEventListener('DOMContentLoaded',function(){f();setInterval(f,800);});})();
