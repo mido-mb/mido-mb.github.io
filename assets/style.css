@@ -97,3 +97,4 @@ body{background:linear-gradient(180deg,#ffffff 0,#eaf6ff 420px,#f4faff 100%)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 [data-theme="dark"]{--bg:#071222;--card:#0d2138;--card2:#102a47;--text:#eaf4ff;--muted:#a9c2d8;--line:#1d3d5f;--shadow:0 18px 44px rgba(0,0,0,.35)}
 .tool svg{width:20px;height:20px;display:block;color:#0b6fb8}.logo-card{height:auto}.logo-card img{width:100%}
+.app-icon{overflow:hidden;background:#fff;padding:0}.app-icon img{width:100%;height:100%;display:block;object-fit:cover;border-radius:inherit}
