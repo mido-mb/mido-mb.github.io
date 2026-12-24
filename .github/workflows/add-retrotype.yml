@@ -1,0 +1,83 @@
+name: Add RetroType to site
+on:
+  push:
+    paths: ['.github/workflows/add-retrotype.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add RetroType card, page, icon, sitemap and structured data
+        run: |
+          python3 - <<'PY'
+          import os, re, urllib.request
+          DL='https://github.com/mido-mb/Kubord-md/releases/download/v1.0/RetroType-v1.0.apk'
+          urllib.request.urlretrieve('https://raw.githubusercontent.com/mido-mb/Kubord-md/main/assets/retrotype-icon.webp','assets/retrotype-icon.webp')
+          idx=open('index.html').read()
+          if 'RetroType' not in idx:
+              card='''<article class="card" data-repo="Kubord-md" data-search="retrotype keyboard typewriter كيبورد آلة كاتبة ريترو لوحة مفاتيح"><div class="app-icon"><img src="assets/retrotype-icon.webp" alt="RetroType app icon" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block"></div><h3>RetroType</h3><p data-en="A retro typewriter keyboard for Android: mechanical key sounds and haptics, multiple layouts, emoji, clipboard, word suggestions and customizable themes." data-ar="كيبورد آلة كاتبة ريترو للأندرويد: أصوات واهتزاز ميكانيكي للمفاتيح، تخطيطات متعددة، إيموجي، حافظة، اقتراحات كلمات وثيمات قابلة للتخصيص.">A retro typewriter keyboard for Android.</p><div class="tags"><span class="tag">Android</span><span class="tag" data-en="Keyboard" data-ar="كيبورد">Keyboard</span><span class="tag" data-en="Typewriter" data-ar="آلة كاتبة">Typewriter</span></div><div class="meta" data-en="Checking latest version…" data-ar="جارٍ التحقق من أحدث إصدار…">Checking latest version…</div><div class="row"><a class="btn" href="apps/retrotype.html" data-en="View app" data-ar="عرض التطبيق">View app</a><a class="btn primary dl-btn" href="'''+DL+'''">⬇ <span data-en="Download" data-ar="تحميل">Download</span></a></div></article>'''
+              anchor='<article class="card" data-repo="Ooredoo-Net"'
+              assert anchor in idx; idx=idx.replace(anchor,card+anchor,1)
+              idx=idx.replace('Ooredoo Net, MIDO AI','RetroType, Ooredoo Net, MIDO AI')
+              idx=idx.replace('Ooredoo Net and MIDO AI','RetroType, Ooredoo Net and MIDO AI')
+              idx=idx.replace('<div class="stat-n">4</div>','<div class="stat-n">5</div>',1)
+              ld='<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"RetroType","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","url":"https://mido-mb.github.io/apps/retrotype.html","downloadUrl":"'+DL+'","softwareVersion":"1.0","image":"https://mido-mb.github.io/assets/retrotype-icon.webp","author":{"@type":"Organization","name":"MIDO STUDIO"},"offers":{"@type":"Offer","price":"0","priceCurrency":"DZD"}}</script>'
+              idx=idx.replace('</head>',ld+'</head>',1)
+              open('index.html','w').write(idx)
+          page='''<!DOCTYPE html>
+          <html lang="en" dir="ltr">
+          <head>
+          <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <title>RetroType — Retro Typewriter Keyboard for Android | MIDO STUDIO</title>
+          <meta name="description" content="RetroType: كيبورد آلة كاتبة ريترو للأندرويد، أصوات واهتزاز ميكانيكي، تخطيطات متعددة، إيموجي، حافظة، اقتراحات كلمات وثيمات. Download the free APK v1.0.">
+          <link rel="canonical" href="https://mido-mb.github.io/apps/retrotype.html">
+          <meta property="og:type" content="website"><meta property="og:site_name" content="MIDO STUDIO"><meta property="og:title" content="RetroType — Retro Typewriter Keyboard for Android">
+          <meta property="og:description" content="كيبورد آلة كاتبة ريترو للأندرويد: أصوات ميكانيكية، تخطيطات، إيموجي، حافظة وثيمات قابلة للتخصيص.">
+          <meta property="og:url" content="https://mido-mb.github.io/apps/retrotype.html"><meta property="og:image" content="https://mido-mb.github.io/assets/retrotype-icon.webp">
+          <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b0e14">
+          <link rel="icon" href="../assets/retrotype-icon.webp"><link rel="stylesheet" href="../assets/style.css">
+          <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"RetroType","operatingSystem":"Android","applicationCategory":"UtilitiesApplication","url":"https://mido-mb.github.io/apps/retrotype.html","downloadUrl":"'''+DL+'''","softwareVersion":"1.0","image":"https://mido-mb.github.io/assets/retrotype-icon.webp","author":{"@type":"Organization","name":"MIDO STUDIO","url":"https://mido-mb.github.io/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"DZD"}}</script>
+          </head>
+          <body data-repo="Kubord-md">
+          <header class="topbar"><div class="wrap nav"><a class="brand" href="../"><span class="logo"><img src="../logo.webp" alt="MIDO STUDIO logo"></span><span>MIDO <b>STUDIO</b></span></a><nav class="nav-links"><a href="../" data-en="Home" data-ar="الرئيسية">Home</a><a href="../#apps" data-en="Apps" data-ar="التطبيقات">Apps</a><a href="https://github.com/mido-mb" target="_blank" rel="noopener">GitHub</a><button class="lang-btn" id="langBtn" aria-label="Switch language">العربية</button></nav></div></header>
+          <main class="wrap">
+          <section class="hero"><div class="app-hero"><div class="app-icon-lg"><img src="../assets/retrotype-icon.webp" alt="RetroType app icon" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block"></div><div><h1>RetroType</h1><p class="lead" data-en="A retro typewriter keyboard for Android: mechanical key sounds and haptics, multiple layouts, emoji, clipboard, word suggestions and customizable themes — all the feel of an old typewriter in your pocket." data-ar="كيبورد آلة كاتبة ريترو للأندرويد: أصوات واهتزاز ميكانيكي للمفاتيح، تخطيطات متعددة، إيموجي، حافظة، اقتراحات كلمات وثيمات قابلة للتخصيص — إحساس الآلة الكاتبة القديمة في جيبك.">A retro typewriter keyboard for Android.</p><div class="meta" data-en="Checking latest version…" data-ar="جارٍ التحقق من أحدث إصدار…">Checking latest version…</div><div class="row"><a class="btn primary dl-btn" href="'''+DL+'''">⬇ <span data-en="Download APK" data-ar="تحميل APK">Download APK</span></a><a class="btn" href="https://github.com/mido-mb/Kubord-md" target="_blank" rel="noopener">GitHub</a></div></div></div></section>
+          <section><h2 data-en="Features" data-ar="المميزات">Features</h2><ul class="features">
+          <li data-en="Real typewriter keyboard (system input method) you can use in any app" data-ar="كيبورد آلة كاتبة حقيقي يخدم كلوحة مفاتيح النظام في أي تطبيق">Real typewriter keyboard for any app</li>
+          <li data-en="Mechanical key sounds and haptic feedback" data-ar="أصوات مفاتيح ميكانيكية واهتزاز عند الكتابة">Mechanical sounds and haptics</li>
+          <li data-en="Multiple keyboard layouts" data-ar="تخطيطات كيبورد متعددة">Multiple layouts</li>
+          <li data-en="Emoji panel and clipboard panel" data-ar="لوحة إيموجي ولوحة حافظة">Emoji and clipboard panels</li>
+          <li data-en="Word suggestions while typing" data-ar="اقتراحات كلمات أثناء الكتابة">Word suggestions</li>
+          <li data-en="Theme studio to customize the keyboard look" data-ar="استوديو ثيمات لتخصيص شكل الكيبورد">Customizable themes</li>
+          </ul></section>
+          <section><h2 data-en="How to use" data-ar="طريقة الاستعمال">How to use</h2><ol class="features">
+          <li data-en="Install the APK and open RetroType" data-ar="ثبّت الـAPK وافتح RetroType">Install and open</li>
+          <li data-en="Tap Enable keyboard and turn RetroType on in Android settings" data-ar="اضغط تفعيل الكيبورد وشغّل RetroType في إعدادات الأندرويد">Enable the keyboard</li>
+          <li data-en="Select RetroType as your default keyboard, then type anywhere" data-ar="اختر RetroType ككيبورد افتراضي واكتب في أي مكان">Select it as default and type anywhere</li>
+          </ol></section>
+          <section><h2 data-en="FAQ" data-ar="أسئلة شائعة">FAQ</h2>
+          <h3 data-en="Is RetroType free?" data-ar="هل RetroType مجاني؟">Is RetroType free?</h3><p data-en="Yes, it is free to download from this page." data-ar="نعم، التحميل مجاني من هذه الصفحة.">Yes, free.</p>
+          <h3 data-en="How do I turn it on?" data-ar="كيفاش نشغّلو؟">How do I turn it on?</h3><p data-en="Open the app, enable the keyboard in Android settings, then select RetroType as the default keyboard." data-ar="افتح التطبيق، فعّل الكيبورد في إعدادات الأندرويد، ثم اختر RetroType ككيبورد افتراضي.">Enable it in settings, then select it as default.</p>
+          </section>
+          </main>
+          <footer><div class="wrap"><p>© MIDO STUDIO — <span data-en="Made in Algeria" data-ar="صنع في الجزائر">Made in Algeria</span> 🇩🇿</p></div></footer>
+          <script src="../assets/app.js"></script>
+          </body></html>
+          '''
+          open('apps/retrotype.html','w').write(page)
+          sm=open('sitemap.xml').read()
+          if 'retrotype' not in sm:
+              entry='  <url>\n    <loc>https://mido-mb.github.io/apps/retrotype.html</loc>\n    <lastmod>2026-12-24</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>\n'
+              sm=sm.replace('</urlset>',entry+'</urlset>'); open('sitemap.xml','w').write(sm)
+          os.remove('.github/workflows/add-retrotype.yml')
+          PY
+      - name: Commit site update
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Add RetroType app page, card and icon'
+          git push
