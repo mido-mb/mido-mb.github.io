@@ -31,7 +31,7 @@ fetch('https://api.github.com/repos/mido-mb/'+repo+'/releases/latest',{headers:{
 .then(function(rel){
 var assets=rel.assets||[];
 var asset=null;
-for(var i=0;i<assets.length;i++){if(/\.apk$/i.test(assets[i].name)){asset=assets[i];break}}
+for(var i=0;i<assets.length;i++){if(/\.apk$/i.test(assets[i].name)&&(repo!=='Typewriter'||/^Typewriter-[\d.]+\.apk$/i.test(assets[i].name))){asset=assets[i];break}}
 if(!asset&&assets.length)asset=assets[0];
 var btn=box.querySelector('.dl-btn');
 if(btn&&asset)btn.href=asset.browser_download_url;
@@ -198,7 +198,7 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 })();
 
-(function(){var F={'Mido-share':['7.0','8.7 MB'],'mido-share':['7.0','8.7 MB'],'MIDO-AI':['v21','56.4 MB'],'Mido-vr-pro':['v1.7.0','22.9 MB']};function apply(card,v,s,url){var a=card.querySelector('[data-field="version"]'),b=card.querySelector('[data-field="size"]');if(a)a.textContent=v;if(b)b.textContent=s;var d=card.querySelector('a[href*="releases"]');if(d&&url)d.href=url}document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('article[data-repo]').forEach(function(card){var repo=card.getAttribute('data-repo'),f=F[repo];if(f)apply(card,f[0],f[1]);fetch('https://api.github.com/repos/mido-mb/'+repo+'/releases/latest').then(function(r){return r.json()}).then(function(rel){var as=(rel.assets||[]).filter(function(x){return /\.apk$/i.test(x.name)&&!/debug/i.test(x.name)});if(!as.length)return;as.sort(function(x,y){return new Date(y.created_at)-new Date(x.created_at)});var a=as[0],m=(a.name+' '+rel.name+' '+rel.tag_name).match(/v?(\d+(?:\.\d+)+|\d+)/i);apply(card,m?('v'+m[1].replace(/^v/i,'')):rel.tag_name,(a.size/1048576).toFixed(1)+' MB',a.browser_download_url)}).catch(function(){})})})})();
+(function(){var F={'Mido-share':['7.0','8.7 MB'],'mido-share':['7.0','8.7 MB'],'MIDO-AI':['v21','56.4 MB'],'Mido-vr-pro':['v1.7.0','22.9 MB']};function apply(card,v,s,url){var a=card.querySelector('[data-field="version"]'),b=card.querySelector('[data-field="size"]');if(a)a.textContent=v;if(b)b.textContent=s;var d=card.querySelector('a[href*="releases"]');if(d&&url)d.href=url}document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('article[data-repo]').forEach(function(card){var repo=card.getAttribute('data-repo'),f=F[repo];if(f)apply(card,f[0],f[1]);fetch('https://api.github.com/repos/mido-mb/'+repo+'/releases/latest').then(function(r){return r.json()}).then(function(rel){var as=(rel.assets||[]).filter(function(x){return /\.apk$/i.test(x.name)&&!/debug/i.test(x.name)});if(!as.length)return;as.sort(function(x,y){return new Date(y.created_at)-new Date(x.created_at)});var a=(repo==='Typewriter'?(as.filter(function(x){return /^Typewriter-[\d.]+\.apk$/i.test(x.name)})[0]||as[0]):as[0]),m=(a.name+' '+rel.name+' '+rel.tag_name).match(/v?(\d+(?:\.\d+)+|\d+)/i);apply(card,m?('v'+m[1].replace(/^v/i,'')):rel.tag_name,(a.size/1048576).toFixed(1)+' MB',a.browser_download_url)}).catch(function(){})})})})();
 
 (function(){document.addEventListener('DOMContentLoaded',function(){var lb=document.getElementById('leaderboard');if(!lb)return;var note=lb.querySelector('.lb-note');if(note){note.setAttribute('data-en','Live from the game — scores update automatically when players play. Only display name and score are shown.');note.setAttribute('data-ar','مباشرة من اللعبة — تتحدّث النتائج تلقائيًا عندما يلعب اللاعبون. يظهر الاسم والنقاط فقط.');note.textContent=document.documentElement.lang==='ar'?note.getAttribute('data-ar'):note.getAttribute('data-en')}})})();
 
