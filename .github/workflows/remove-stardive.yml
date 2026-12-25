@@ -1,0 +1,35 @@
+name: Remove Stardive
+on:
+  push:
+    paths: [".github/workflows/remove-stardive.yml"]
+permissions:
+  contents: write
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Remove Stardive from site
+        run: |
+          python3 - <<'PY'
+          import re, pathlib
+          p = pathlib.Path("index.html"); s = p.read_text()
+          s2, n = re.subn(r'<article class="card" data-repo="stardive-android".*?</article>\n?', '', s, flags=re.S)
+          print("cards removed", n)
+          assert n == 1
+          s2 = s2.replace('<b>8</b><span data-en="Android apps"', '<b>7</b><span data-en="Android apps"')
+          assert 'stardive' not in s2.lower()
+          p.write_text(s2)
+          p = pathlib.Path("sitemap.xml")
+          lines = [l for l in p.read_text().splitlines(True) if 'stardive' not in l.lower()]
+          p.write_text(''.join(lines))
+          pathlib.Path("apps/stardive.html").unlink(missing_ok=True)
+          PY
+          rm .github/workflows/remove-stardive.yml
+          if grep -rli stardive --exclude-dir=.git .; then echo "references remain"; exit 1; fi
+          echo "no stardive references left"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Remove Stardive from site"
+          git push
