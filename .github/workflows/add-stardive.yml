@@ -1,0 +1,41 @@
+name: Add Stardive card
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Insert Stardive card and remove wallet leftovers
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          p = pathlib.Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          card = ('<article class="card" data-repo="stardive-android" data-search="stardive voice agent ai tap type swipe island وكيل صوتي ذكاء اصطناعي لمس كتابة تمرير جزيرة عائمة">'
+          '<div class="app-icon">⭐</div>'
+          '<h3 data-en="Stardive" data-ar="Stardive — وكيل صوتي">Stardive</h3>'
+          '<p data-en="Voice agent: tell it what you want to do and it taps, types and swipes across apps. A floating island shows what it heard and what it is doing." data-ar="وكيل صوتي: قلّو واش تحب يدير وهو يلمس ويكتب ويمرّر عبر التطبيقات. الجزيرة العائمة تورّيك واش سمع وواش راه يدير.">Voice agent that taps, types and swipes across apps.</p>'
+          '<div class="tags"><span class="tag">Android</span><span class="tag" data-en="Voice agent" data-ar="وكيل صوتي">Voice agent</span><span class="tag">AI</span></div>'
+          '<div class="meta" data-en="Checking latest version…" data-ar="جارٍ التحقق من أحدث إصدار…">Checking latest version…</div>'
+          '<div class="row"><a class="btn" href="apps/stardive.html" data-en="View app" data-ar="عرض التطبيق">View app</a>'
+          '<a class="btn primary dl-btn" href="https://github.com/mido-mb/stardive-android/releases/download/v1.0/Stardive-Android.apk">⬇ <span data-en="Download" data-ar="تحميل">Download</span></a></div></article>\n')
+          if 'stardive-android' not in s:
+              s = s.replace('<div class="grid">', '<div class="grid">' + card, 1)
+              s = s.replace('<b>7</b>', '<b>8</b>', 1)
+              s = s.replace('>7<', '>8<', 1)
+          p.write_text(s, encoding='utf-8')
+          sm = pathlib.Path('sitemap.xml')
+          if sm.exists():
+              t = sm.read_text(encoding='utf-8')
+              if 'stardive' not in t:
+                  t = t.replace('</urlset>', '<url><loc>https://mido-mb.github.io/apps/stardive.html</loc></url>\n</urlset>')
+                  sm.write_text(t, encoding='utf-8')
+          PY
+          rm -f .github/workflows/fix-wallet-version.yml .github/workflows/update-wallet-icon.yml .github/workflows/add-stardive.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Stardive card; remove wallet leftovers" || echo "nothing to commit"
+          git push
