@@ -217,3 +217,24 @@ document.addEventListener('DOMContentLoaded',function(){
 (function(){var M={'Mido-share':'Latest: 7.0 • 8.7 MB','MIDO-AI':'Latest: v21 • 56.4 MB','Mido-vr-pro':'Latest: 1.8.0 • 22.9 MB'};function f(){document.querySelectorAll('article[data-repo]').forEach(function(c){var m=M[c.getAttribute('data-repo')];if(!m)return;var el=c.querySelector('.meta');if(el&&el.textContent!==m)el.textContent=m;});}document.addEventListener('DOMContentLoaded',function(){f();setInterval(f,800);});})();
 
 (function(){var D={'mido-share':['7.0','8.7 MB'],'mido-ai':['v21','56.4 MB'],'mido-vr-pro':['1.8.0','22.9 MB']};function f(){var p=location.pathname,k=p.indexOf('mido-share')>-1?'mido-share':p.indexOf('mido-ai')>-1?'mido-ai':p.indexOf('mido-vr')>-1?'mido-vr-pro':null;document.querySelectorAll('article[data-repo] .meta,article[data-repo] [class*=meta]').forEach(function(el){var c=el.closest('article');var r=c.getAttribute('data-repo');var m=r==='Mido-share'?'Latest: 7.0 \u2022 8.7 MB':r==='MIDO-AI'?'Latest: v21 \u2022 56.4 MB':r==='Mido-vr-pro'?'Latest: 1.8.0 \u2022 22.9 MB':null;if(m&&el.children.length===0)el.textContent=m;});if(!k)return;document.querySelectorAll('.stat b,.download-box b,main b').forEach(function(el){var t=el.textContent.trim();if(t==='apk-latest')el.textContent=D[k][0];else if(/^\d+(\.\d+)? MB$/.test(t)&&t!==D[k][1])el.textContent=D[k][1];});}document.addEventListener('DOMContentLoaded',function(){f();setInterval(f,600);});})();
+
+/* Back-to-top button + scroll reveal animations */
+(function(){
+  function init(){
+    if(!document.querySelector('.to-top')){
+      var b=document.createElement('button');
+      b.type='button';b.className='to-top';b.textContent='\u2191';
+      b.setAttribute('aria-label','Back to top');
+      b.title='Back to top / \u0627\u0644\u0639\u0648\u062f\u0629 \u0644\u0644\u0623\u0639\u0644\u0649';
+      b.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+      document.body.appendChild(b);
+      var onScroll=function(){b.classList.toggle('show',window.scrollY>600);};
+      window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+    }
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+      document.querySelectorAll('.card,.panel,.feature,.download-box').forEach(function(el){if(!el.classList.contains('in')){el.classList.add('reveal');io.observe(el);}});
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
