@@ -1,0 +1,53 @@
+name: Sync GOBLE site to root
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+  push:
+    paths:
+      - '.github/workflows/sync-site.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy full GOBLE site into this repo root
+        run: |
+          python3 - <<'PY'
+          import urllib.request, pathlib
+          url = 'https://raw.githubusercontent.com/mido-mb/goble-downloads/main/index.html'
+          html = urllib.request.urlopen(url, timeout=60).read().decode('utf-8')
+          assert 'GOBLE' in html and 'dlBtn' in html and 'onlineBtn' in html, 'unexpected source site'
+          failsafe = (
+              '<style id="splash-failsafe">'
+              '#splash{animation:gobleSplashHide .4s ease 2.2s forwards}'
+              '@keyframes gobleSplashHide{to{opacity:0;visibility:hidden;pointer-events:none}}'
+              '</style>'
+              '<noscript><style>#splash{display:none!important}</style></noscript>'
+              '<script>window.addEventListener("error",function(){var s=document.getElementById("splash");if(s)s.style.display="none"});'
+              'setTimeout(function(){var s=document.getElementById("splash");if(s)s.style.display="none"},3000);</script>'
+          )
+          if 'splash-failsafe' not in html:
+              html = html.replace('</head>', failsafe + '</head>', 1)
+          pathlib.Path('index.html').write_text(html, encoding='utf-8')
+          pathlib.Path('goble').mkdir(exist_ok=True)
+          pathlib.Path('goble/index.html').write_text(html, encoding='utf-8')
+          pathlib.Path('.nojekyll').write_text('\n', encoding='utf-8')
+          print('synced bytes:', len(html.encode('utf-8')))
+          PY
+      - name: Commit if changed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html goble/index.html .nojekyll
+          if git diff --cached --quiet; then
+            echo 'No changes to commit'
+          else
+            git commit -m 'Sync full GOBLE site to mido-mb.github.io root'
+            git push
+          fi
