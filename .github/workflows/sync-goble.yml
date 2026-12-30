@@ -1,15 +1,20 @@
 name: Sync GOBLE web
-on: {workflow_dispatch: {}}
-permissions: {contents: write}
+"on":
+  workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Pull canonical GOBLE web
+      - name: Pull canonical GOBLE web and SEO files
         run: |
           curl -fsSL https://raw.githubusercontent.com/mido-mb/goble-downloads/main/index.html -o index.html
           mkdir -p goble && cp index.html goble/index.html
-          git config user.name 'mido-mb'; git config user.email 'mido-mb@users.noreply.github.com'
-          git add index.html goble/index.html; git diff --cached --quiet || git commit -m 'fix: Android parity web sync'
+          for f in robots.txt sitemap.xml og-image.svg; do curl -fsSL "https://raw.githubusercontent.com/mido-mb/goble-downloads/main/$f" -o "$f"; cp "$f" "goble/$f"; done
+          git config user.name 'mido-mb'
+          git config user.email 'mido-mb@users.noreply.github.com'
+          git add index.html goble/index.html robots.txt sitemap.xml og-image.svg goble/robots.txt goble/sitemap.xml goble/og-image.svg
+          git diff --cached --quiet || git commit -m 'Sync GOBLE by Mido MB website and SEO files'
           git push
