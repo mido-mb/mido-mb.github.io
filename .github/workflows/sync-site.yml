@@ -22,7 +22,7 @@ jobs:
           import urllib.request, pathlib
           url = 'https://raw.githubusercontent.com/mido-mb/goble-downloads/main/index.html'
           html = urllib.request.urlopen(url, timeout=60).read().decode('utf-8')
-          assert 'GOBLE' in html and 'dlBtn' in html and 'onlineBtn' in html, 'unexpected source site'
+          assert 'GOBLE' in html and 'Mido MB' in html and 'dlBtn' in html and 'onlineBtn' in html, 'unexpected source site'
           failsafe = (
               '<style id="splash-failsafe">'
               '#splash{animation:gobleSplashHide .4s ease 2.2s forwards}'
@@ -38,13 +38,13 @@ jobs:
           pathlib.Path('goble').mkdir(exist_ok=True)
           pathlib.Path('goble/index.html').write_text(html, encoding='utf-8')
           pathlib.Path('.nojekyll').write_text('\n', encoding='utf-8')
-          print('synced bytes:', len(html.encode('utf-8')))
+          [pathlib.Path(p).write_text(urllib.request.urlopen('https://raw.githubusercontent.com/mido-mb/goble-downloads/main/' + n, timeout=60).read().decode('utf-8'), encoding='utf-8') for n in ('robots.txt', 'sitemap.xml', 'og-image.svg') for p in (n, 'goble/' + n)]; print('synced bytes:', len(html.encode('utf-8')))
           PY
       - name: Commit if changed
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add index.html goble/index.html .nojekyll
+          git add index.html goble/index.html .nojekyll robots.txt sitemap.xml og-image.svg goble/robots.txt goble/sitemap.xml goble/og-image.svg
           if git diff --cached --quiet; then
             echo 'No changes to commit'
           else
