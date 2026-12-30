@@ -1,2 +1,8 @@
-# mido-mb.github.io
-Short-address redirects for GOBLE (goble.pages.dev is the main short address)
+# GOBLE by Mido MB
+
+Official website of **GOBLE by Mido MB** (mido-mb) — مساعدك العربي الهادئ والذكي.
+
+- Website: https://mido-mb.github.io/
+- GOBLE copy: https://mido-mb.github.io/goble/
+- Downloads copy: https://mido-mb.github.io/goble-downloads/
+- Sitemap: https://mido-mb.github.io/sitemap.xml
