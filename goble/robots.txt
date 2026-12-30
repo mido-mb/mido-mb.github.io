@@ -1,0 +1,5 @@
+# GOBLE by Mido MB — https://mido-mb.github.io/
+User-agent: *
+Allow: /
+
+Sitemap: https://mido-mb.github.io/sitemap.xml

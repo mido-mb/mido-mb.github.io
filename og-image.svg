@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <title>GOBLE by Mido MB</title>
+  <desc>GOBLE by Mido MB — مساعدك العربي الهادئ والذكي</desc>
+  <rect width="1200" height="630" fill="#1C1B19"/>
+  <circle cx="600" cy="215" r="88" fill="none" stroke="#E8C87A" stroke-width="14"/>
+  <text x="600" y="245" text-anchor="middle" font-family="Arial, sans-serif" font-size="92" font-weight="700" fill="#F5EFE2">G</text>
+  <text x="600" y="405" text-anchor="middle" font-family="Arial, sans-serif" font-size="96" font-weight="700" letter-spacing="10" fill="#F5EFE2">GOBLE</text>
+  <text x="600" y="475" text-anchor="middle" font-family="Arial, sans-serif" font-size="44" fill="#E8C87A">by Mido MB</text>
+  <text x="600" y="545" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" fill="#D8D0BE">mido-mb.github.io</text>
+</svg>
