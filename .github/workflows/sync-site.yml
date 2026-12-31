@@ -22,7 +22,7 @@ jobs:
           import urllib.request, pathlib
           url = 'https://raw.githubusercontent.com/mido-mb/goble-downloads/main/index.html'
           html = urllib.request.urlopen(url, timeout=60).read().decode('utf-8')
-          assert 'GOBLE' in html and 'Mido MB' in html and 'dlBtn' in html and 'onlineBtn' in html, 'unexpected source site'
+          assert 'GOBLE' in html and 'DEFAULT_BG' in html, 'unexpected source site'
           failsafe = (
               '<style id="splash-failsafe">'
               '#splash{animation:gobleSplashHide .4s ease 2.2s forwards}'
