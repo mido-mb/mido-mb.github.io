@@ -1554,8 +1554,8 @@ async function renderSettings(p){
   const motions=[['full','كاملة'],['reduced','مخففة'],['none','بلا']];
   const homeBg=await bgGet('home').catch(()=>null);
   const chatBg=await bgGet('chat').catch(()=>null);
-  const homeUrl=homeBg?URL.createObjectURL(homeBg.blob):'';
-  const chatUrl=chatBg?URL.createObjectURL(chatBg.blob):'';
+  const homeUrl=homeBg?URL.createObjectURL(homeBg.blob):(bgCleared('home')?'':DEFAULT_BG);
+  const chatUrl=chatBg?URL.createObjectURL(chatBg.blob):(bgCleared('chat')?'':DEFAULT_BG);
 
   p.innerHTML=`
     <h2 class="pageTitle">الإعدادات</h2>
@@ -1677,7 +1677,7 @@ window.pickBg=(which,accept)=>{
   const fp=$('filePick');fp.accept=accept;fp.removeAttribute('capture');
   fp.onchange=async()=>{
     const f=fp.files[0];fp.value='';if(!f)return;
-    (try{localStorage.removeItem('goble_bg_cleared_'+which);}catch(e){},await bgSet(which,)f,f.type.startsWith('video')?'video':'image');
+    try{localStorage.removeItem('goble_bg_cleared_'+which);}catch(e){} await bgSet(which,f,f.type.startsWith('video')?'video':'image');
     toast('تم تعيين الخلفية');await loadBgs();if(curView==='settings')renderSettings($('pageView'));
   };
   fp.click();
@@ -1689,7 +1689,7 @@ async function loadBgs(){
   if(!layer||!media)return;
   if(curView!=='home'&&curView!=='chat'){layer.classList.remove('has');document.body.classList.remove('hasBg');media.innerHTML='';return}
   const rec=await bgGet(curView).catch(()=>null);
-  if(!rec){if(!bgCleared(view)){media.innerHTML=`<video src="${DEFAULT_BG}" autoplay muted loop playsinline></video>`;layer.classList.add('has');}else{layer.classList.remove('has');}continue;}
+  if(!rec){if(!bgCleared(curView)){media.innerHTML=`<video src="${DEFAULT_BG}" autoplay muted loop playsinline></video>`;updateBgScrim();layer.classList.add('has');document.body.classList.add('hasBg');}else{layer.classList.remove('has');}return;}
   const url=URL.createObjectURL(rec.blob);
   media.innerHTML=rec.type==='video'?`<video src="${url}" autoplay muted loop playsinline></video>`:`<img src="${url}" alt="">`;
   updateBgScrim();layer.classList.add('has');document.body.classList.add('hasBg');
