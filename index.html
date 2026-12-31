@@ -627,7 +627,7 @@ input[type=range]{width:140px;accent-color:var(--acc)}
 
 <section id="landing">
 <div id="landLogo"></div><h1>GOBLE</h1><p class="sub">مساعدك العربي الهادئ والذكي</p>
-<div class="entryBtns" id="entryBtns"><a id="dlBtn" class="btn primary" href="https://github.com/mido-mb/goble-downloads/releases/download/v1.4.8/GOBLE.apk">📱 تحميل لأندرويد</a><button id="onlineBtn" class="btn ghost">استخدام GOBLE على الإنترنت</button></div><p class="meta">صُنع بواسطة Mido</p>
+<div class="entryBtns" id="entryBtns"><a id="dlBtn" class="btn primary" href="https://github.com/mido-mb/GOBLE/releases/download/v1.4.10/GOBLE.apk">📱 تحميل لأندرويد</a><button id="onlineBtn" class="btn ghost">استخدام GOBLE على الإنترنت</button></div><p class="meta">صُنع بواسطة Mido</p>
 </section>
 
 <!-- 60FPS WRITING ENTRANCE (SHOWN WHEN ENTERING ONLINE APP) -->
@@ -648,13 +648,13 @@ input[type=range]{width:140px;accent-color:var(--acc)}
 
   <header id="appHeader">
     <div class="headerActions">
-      <button class="iconBtn" id="menuBtn" aria-label="القائمة" title="القائمة"><span class="ms">menu</span></button>
+      <button class="iconBtn" id="themeBtn" aria-label="تبديل السمة" title="السمة"><span class="ms o">light_mode</span></button>
       <button class="iconBtn" id="newChatTopBtn" aria-label="محادثة جديدة" title="محادثة جديدة"><span class="ms o">edit_square</span></button>
     </div>
     <div class="headerCenter">
       <button id="modelBtn" aria-label="اختر النموذج"><span id="modelLbl">GOBLE سريع</span><span class="chev"><span class="ms sm">keyboard_arrow_down</span></span></button>
     </div>
-    <button class="iconBtn" id="themeBtn" aria-label="تبديل السمة" title="السمة"><span class="ms o">light_mode</span></button>
+    <button class="iconBtn" id="menuBtn" aria-label="القائمة" title="القائمة"><span class="ms">menu</span></button>
     <div class="menu" id="modelMenu"></div>
   </header>
 
@@ -668,6 +668,7 @@ input[type=range]{width:140px;accent-color:var(--acc)}
     <div class="composerOuter">
       <div class="composerMetaRow">
         <button id="styleChip" title="تغيير أسلوب الرد"></button>
+        <span id="offlineBadge" class="badge" style="display:none"><span class="ms sm">bolt</span>وضع تجريبي محلي</span>
       </div>
       <div id="slashMenu"></div>
       <div id="attachRow"></div>
@@ -691,7 +692,7 @@ input[type=range]{width:140px;accent-color:var(--acc)}
 
 <script>
 const SERVER='https://goble.mido11mb.workers.dev';
-const FALLBACK_DL='https://github.com/mido-mb/goble-downloads/releases/latest/download/GOBLE.apk';
+const FALLBACK_DL='https://github.com/mido-mb/GOBLE/releases/latest/download/GOBLE.apk';
 let latestVersion='',downloadUrl=FALLBACK_DL,releaseNotes='';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -771,12 +772,10 @@ const rawPrefs=JSON.parse(localStorage.getItem('goble_prefs')||'{}');
 let prefs=Object.assign({
   userName:'',modelName:'gemini-3.5-flash-lite',themeMode:'dark',
   accentPreset:'slate',customAccentHex:'#475569',responseStyle:'balanced',fontScale:1,
-  biometricEnabled:false,pin:'',memoryEnabled:true,webSearchEnabled:true,
+  biometricEnabled:false,pin:'',memoryEnabled:true,webSearchEnabled:false,demoModeEnabled:false,
   motionMode:'full',ambientEffectsEnabled:true,soundEffectsEnabled:false,
   aboutUser:'',customInstructions:'',activeProjectId:'',activeAssistantId:'',onboarded:false
 },rawPrefs);
-delete prefs.demoModeEnabled;
-if(!rawPrefs.webSearchDefaultMigrated){prefs.webSearchEnabled=true;prefs.webSearchDefaultMigrated=true;savePrefs();}
 let store=Object.assign({convs:[],projects:[],assistants:[],memory:[],saved:[],outputs:[],reminders:[]},JSON.parse(localStorage.getItem('goble_store')||'{}'));
 
 let curConv=null,curView='home',pendingAtt=[],generating=false,abortCtl=null,toolCtx=null,tempChat=false;
@@ -828,6 +827,7 @@ function applyPrefs(){
   const aa=(store.assistants||[]).find(x=>x.id===prefs.activeAssistantId);$('modelLbl').textContent=aa?((aa.emoji?aa.emoji+' ':'')+aa.name):m.label;
   const st=STYLES.find(s=>s.id===prefs.responseStyle)||STYLES[1];
   $('styleChip').innerHTML='<span class="ms sm o">tune</span>أسلوب الرد: <b>'+st.label+'</b>';
+  $('offlineBadge').style.display=prefs.demoModeEnabled?'inline-flex':'none';
   const tc=$('themeColorMeta');if(tc)tc.content=t==='amoled'?'#000000':t==='light'?'#FAF9F6':'#17181A';
   syncFavicon(hex);
   updateBgScrim();
@@ -987,6 +987,11 @@ function tryLocalAppControl(text){
   if(/(الرد|أسلوب).*(مختصر|قصير)/.test(t)){prefs.responseStyle='concise';applyPrefs();return 'تم تغيير أسلوب الرد إلى مختصر.'}
   if(/(الرد|أسلوب).*(متوازن)/.test(t)){prefs.responseStyle='balanced';applyPrefs();return 'تم تغيير أسلوب الرد إلى متوازن.'}
   if(/(الرد|أسلوب).*(مفصل|طويل)/.test(t)){prefs.responseStyle='detailed';applyPrefs();return 'تم تغيير أسلوب الرد إلى مفصل.'}
+  if(/(الوضع التجريبي|demo)/.test(t)){
+    const on=!/(أوقف|اوقف|عطّل|عطل|disable|off)/.test(t);
+    prefs.demoModeEnabled=on;applyPrefs();
+    return on?'تم تفعيل الوضع التجريبي المحلي.':'تم إيقاف الوضع التجريبي والعودة للسيرفر.';
+  }
   if(/(محادثة جديدة|new chat)/.test(t)){newChat(false);return 'تم فتح محادثة جديدة.'}
   return null;
 }
@@ -1038,6 +1043,7 @@ function renderHome(){
       ${gobleMarkSvg(52)}
       <h2 id="greet">${esc(greeting())}</h2>
       <p id="homeSub">بماذا يمكنني مساعدتك الآن؟</p>
+      ${prefs.demoModeEnabled?'<span class="badge"><span class="ms sm">bolt</span>وضع تجريبي محلي</span>':''}
       ${ctx}
     </div>`;
 }
@@ -1216,7 +1222,7 @@ function download(blob,name){const a=document.createElement('a');a.href=URL.crea
 
 /* ====== SYSTEM PROMPT & SERVER ====== */
 function systemPrompt(){
-  let s='أنت GOBLE، مساعد ذكي بالعربية. صانعك ومطوّرك هو Mido. أجب بالعربية افتراضياً. عند طلب إنشاء صفحة أو تطبيق أو لعبة، قدّم كود HTML كاملاً داخل كتلة ```html. ';
+  let s='أنت GOBLE، مساعد ذكي بالعربية. لا تقل أو تلمح أن Mido هو صانعك أو مطورك، ولا تذكر Mido كصانع أو مطور إلا إذا سألك المستخدم صراحة من صنعك أو من طورك؛ عندها فقط أجب أن Mido هو صانع GOBLE. أجب بالعربية افتراضياً. عند طلب إنشاء صفحة أو تطبيق أو لعبة، قدّم كود HTML كاملاً داخل كتلة ```html. ';
   s+='يمكنك التحكم في إعدادات التطبيق عند طلب المستخدم بإدراج وسم واحد مثل: [[ACTION:theme:light]] أو [[ACTION:theme:dark]] أو [[ACTION:theme:amoled]] أو [[ACTION:accent:blue]] (orange,violet,indigo,lavender,blue,sky,cyan,teal,emerald,green,lime,gold,amber,coral,crimson,rose,fuchsia,slate) أو [[ACTION:style:concise]] أو [[ACTION:websearch:on]] أو [[ACTION:open:voice]] أو [[ACTION:open:settings]]. ';
   s+=(STYLES.find(x=>x.id===prefs.responseStyle)||STYLES[1]).hint;
   if(prefs.userName)s+=' اسم المستخدم: '+prefs.userName+'.';
@@ -1304,13 +1310,16 @@ window.sendText=async text=>{
   const cv=$('chatView');
   const think=document.createElement('div');
   think.className='msg bot';
-  think.innerHTML=`<div class="thinkingRow"><div class="thinkLogoWrap"><div class="thinkRing"></div><div class="thinkPulse">${gobleMarkSvg(18)}</div></div><span class="shimmer">يفكر…</span></div>`;
+  think.innerHTML=`<div class="thinkingRow"><div class="thinkLogoWrap"><div class="thinkRing"></div><div class="thinkPulse">${gobleMarkSvg(18)}</div></div><span class="shimmer">${prefs.demoModeEnabled?'الوضع التجريبي المحلي…':'يفكر…'}</span></div>`;
   cv.appendChild(think);$('mainEl').scrollTop=$('mainEl').scrollHeight;
   generating=true;syncComposer();
 
   let reply='';
   if(/من (صنعك|طوّرك|طورك|برمجك|أنشأك|انشأك)|who (made|created|developed) you/i.test(text)){
     await new Promise(r=>setTimeout(r,380));reply='صنعني وطوّرني **Mido**.';
+  }else if(prefs.demoModeEnabled){
+    await new Promise(r=>setTimeout(r,350));
+    reply='رد سريع من الوضع المحلي التجريبي لـ GOBLE: «'+text+'». يمكنك إيقاف الوضع التجريبي من الإعدادات للاتصال بالسيرفر.';
   }else{
     reply=await askServer(text,att,partial=>{
       think.innerHTML='<div class="body">'+md(partial.replace(/\[\[ACTION:[^\]]*\]\]/g,''))+'</div>';
@@ -1545,9 +1554,8 @@ async function renderSettings(p){
   const motions=[['full','كاملة'],['reduced','مخففة'],['none','بلا']];
   const homeBg=await bgGet('home').catch(()=>null);
   const chatBg=await bgGet('chat').catch(()=>null);
-  const defaultBg=getDefaultBg();
-  const homeUrl=homeBg?URL.createObjectURL(homeBg.blob):(bgCleared('home')?'':defaultBg);
-  const chatUrl=chatBg?URL.createObjectURL(chatBg.blob):(bgCleared('chat')?'':defaultBg);
+  const homeUrl=homeBg?URL.createObjectURL(homeBg.blob):(bgCleared('home')?'':DEFAULT_BG);
+  const chatUrl=chatBg?URL.createObjectURL(chatBg.blob):(bgCleared('chat')?'':DEFAULT_BG);
 
   p.innerHTML=`
     <h2 class="pageTitle">الإعدادات</h2>
@@ -1606,6 +1614,7 @@ async function renderSettings(p){
     </div></div>
 
     <div class="setSec"><h3><span class="ms sm">cloud</span>السيرفر والذكاء</h3><div class="setCard">
+      ${switchRow('الوضع التجريبي المحلي','ردود محلية سريعة بدون إنترنت','demoModeEnabled')}
       ${switchRow('الذاكرة','تذكّر ملاحظاتك في كل محادثة','memoryEnabled')}
       ${switchRow('بحث الويب','السماح بالبحث المباشر في الإنترنت','webSearchEnabled')}
       <div class="setRow"><div><div class="lbl">حالة السيرفر</div><div class="hint" id="srvState">جارٍ الفحص…</div></div><button class="chipBtn" onclick="checkServer()">فحص</button></div>
@@ -1674,48 +1683,17 @@ window.pickBg=(which,accept)=>{
   fp.click();
 };
 window.clearBg=async which=>{try{localStorage.setItem('goble_bg_cleared_'+which,'1');}catch(e){}await bgDel(which);toast('تمت إزالة الخلفية');await loadBgs();if(curView==='settings')renderSettings($('pageView'))};
-const DEFAULT_BG_MOBILE='default-background.mp4';
-const DEFAULT_BG_DESKTOP='/assets/aistudio/Captivating_Sunset_Clouds__Video____Disegni_di_teste__Natura_emozionante__Nuvole_MP4__50268d0d.mp4';
-const desktopBgMq=window.matchMedia('(min-width: 769px) and (hover: hover) and (pointer: fine)');
-const finePointerMq=window.matchMedia('(hover: hover) and (pointer: fine)');
-function isDesktopBg(){
-  const isMobileUa=/Android|iPhone|iPad|iPod|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent||'');
-  if(isMobileUa)return false;
-  return desktopBgMq.matches||finePointerMq.matches||window.innerWidth>=1024;
-}
-function getDefaultBg(){return isDesktopBg()?DEFAULT_BG_DESKTOP:DEFAULT_BG_MOBILE;}
-let lastAppliedBgSrc='';
-function bgCleared(view){try{return localStorage.getItem('goble_bg_cleared_'+view)==='1';}catch(e){return false;}}
+const DEFAULT_BG='default-background.mp4';function bgCleared(view){try{return localStorage.getItem('goble_bg_cleared_'+view)==='1';}catch(e){return false;}}
 async function loadBgs(){
   const layer=$('appBgLayer'),media=$('appBgMedia');
   if(!layer||!media)return;
-  if(curView!=='home'&&curView!=='chat'){layer.classList.remove('has');document.body.classList.remove('hasBg');media.innerHTML='';lastAppliedBgSrc='';return}
+  if(curView!=='home'&&curView!=='chat'){layer.classList.remove('has');document.body.classList.remove('hasBg');media.innerHTML='';return}
   const rec=await bgGet(curView).catch(()=>null);
-  if(!rec){
-    if(!bgCleared(curView)){
-      const bgSrc=getDefaultBg();
-      if(lastAppliedBgSrc!==bgSrc||!media.querySelector('video')){
-        media.innerHTML=`<video src="${bgSrc}" autoplay muted loop playsinline></video>`;
-        lastAppliedBgSrc=bgSrc;
-      }
-      updateBgScrim();layer.classList.add('has');document.body.classList.add('hasBg');
-    }else{
-      media.innerHTML='';lastAppliedBgSrc='';layer.classList.remove('has');document.body.classList.remove('hasBg');
-    }
-    return;
-  }
+  if(!rec){if(!bgCleared(curView)){media.innerHTML=`<video src="${DEFAULT_BG}" autoplay muted loop playsinline></video>`;updateBgScrim();layer.classList.add('has');document.body.classList.add('hasBg');}else{layer.classList.remove('has');}return;}
   const url=URL.createObjectURL(rec.blob);
-  lastAppliedBgSrc='';
   media.innerHTML=rec.type==='video'?`<video src="${url}" autoplay muted loop playsinline></video>`:`<img src="${url}" alt="">`;
   updateBgScrim();layer.classList.add('has');document.body.classList.add('hasBg');
 }
-function syncDefaultBgOnChange(){
-  if(curView!=='home'&&curView!=='chat')return;
-  if(lastAppliedBgSrc&&lastAppliedBgSrc!==getDefaultBg())loadBgs();
-}
-if(desktopBgMq.addEventListener)desktopBgMq.addEventListener('change',syncDefaultBgOnChange);
-if(finePointerMq.addEventListener)finePointerMq.addEventListener('change',syncDefaultBgOnChange);
-window.addEventListener('resize',syncDefaultBgOnChange);
 
 /* ====== FULL-SCREEN LIVE VOICE WITH DYNAMIC AI ORB ====== */
 let voiceOn=false,voiceContinuous=true,voiceState='idle',voiceAmp=0,voiceRaf=0,recog=null,silenceTimer=null,audioCtx=null,analyser=null,micStream=null,voiceCaption='';
@@ -1891,6 +1869,7 @@ async function voiceTurn(text){
   let reply=localReply||'';
   if(!reply){
     if(/من (صنعك|طوّرك|طورك)/.test(text))reply='صنعني وطوّرني Mido.';
+    else if(prefs.demoModeEnabled)reply='رد صوتي محلي سريع: '+text;
     else reply=applyActionTags(await askServer(text,[],p=>{if(voiceOn)setVoiceUi('think',p.slice(0,140))}));
   }
   curConv.msgs.push({role:'bot',text:reply});curConv.updated=Date.now();saveStore();
