@@ -36,7 +36,7 @@ jobs:
               html = html.replace('</head>', failsafe + '</head>', 1)
           pathlib.Path('index.html').write_text(html, encoding='utf-8')
           pathlib.Path('goble').mkdir(exist_ok=True)
-          pathlib.Path('goble/index.html').write_text(html, encoding='utf-8')
+          pathlib.Path('goble/index.html').write_text(html, encoding='utf-8'); pathlib.Path('default-background.mp4').write_bytes(urllib.request.urlopen('https://raw.githubusercontent.com/mido-mb/goble-downloads/main/default-background.mp4', timeout=120).read()); pathlib.Path('goble/default-background.mp4').write_bytes(pathlib.Path('default-background.mp4').read_bytes())
           pathlib.Path('.nojekyll').write_text('\n', encoding='utf-8')
           [pathlib.Path(p).write_text(urllib.request.urlopen('https://raw.githubusercontent.com/mido-mb/goble-downloads/main/' + n, timeout=60).read().decode('utf-8'), encoding='utf-8') for n in ('robots.txt', 'sitemap.xml', 'og-image.svg') for p in (n, 'goble/' + n)]; print('synced bytes:', len(html.encode('utf-8')))
           PY
@@ -44,7 +44,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add index.html goble/index.html .nojekyll robots.txt sitemap.xml og-image.svg goble/robots.txt goble/sitemap.xml goble/og-image.svg
+          git add index.html goble/index.html .nojekyll robots.txt sitemap.xml og-image.svg goble/robots.txt goble/sitemap.xml goble/og-image.svg default-background.mp4 goble/default-background.mp4 default-background.mp4 goble/default-background.mp4
           if git diff --cached --quiet; then
             echo 'No changes to commit'
           else
