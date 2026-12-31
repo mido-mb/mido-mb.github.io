@@ -1599,7 +1599,7 @@ async function renderSettings(p){
       <div class="bgPreviewGrid">
         ${[['home','خلفية الرئيسية',homeBg,homeUrl],['chat','خلفية المحادثة',chatBg,chatUrl]].map(([k,lbl,rec,url])=>`
           <div class="bgPreviewCard">
-            <div class="bgPreviewMedia">${url?((!rec||rec.type==='video'?`<video src="${url}" muted loop autoplay playsinline></video>`:`<img src="${url}" alt="${lbl}">`):'<span class="ms lg o">wallpaper</span>'}</div>
+            <div class="bgPreviewMedia">${url?(!rec||rec.type==='video'?`<video src="${url}" muted loop autoplay playsinline></video>`:`<img src="${url}" alt="${lbl}">`):'<span class="ms lg o">wallpaper</span>'}</div>
             <div class="bgPreviewFoot">
               <b>${lbl}</b>
               <div class="bgPreviewBtns">
