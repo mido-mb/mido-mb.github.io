@@ -63,7 +63,9 @@ input,textarea,select{font-family:inherit;color:var(--text);caret-color:var(--ac
 #landing h1{font-size:34px;margin:0;letter-spacing:3px;font-weight:700;color:#ECEEF1}
 #landing .sub{color:#A6A9B0;margin:0;font-size:16px}
 .entryBtns{display:flex;flex-direction:column;gap:12px;width:min(360px,100%);margin-top:18px}
-#landing .btn{border-radius:16px;padding:15px;font-size:16px;font-weight:600;text-align:center;text-decoration:none;display:block}
+#landing .btn{border-radius:16px;padding:15px;font-size:16px;font-weight:600;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px}
+#landing .btn .btnIcon{width:20px;height:20px;flex-shrink:0;display:block}
+#dlBtn .btnIcon{width:22px;height:22px}
 #landing .btn.primary{background:#94A3B8;color:#0F172A}
 #landing .btn.ghost{background:#222327;border:1px solid #36373C;color:#ECEEF1}
 #landing .meta{color:#A6A9B0;font-size:13px}
@@ -112,7 +114,7 @@ body.drawerOpen #app{transform:scale(.955);border-radius:26px;overflow:hidden}
 #appBgScrim{position:absolute;inset:0;pointer-events:none}
 
 header{
-  position:relative;z-index:30;display:flex;align-items:center;justify-content:space-between;
+  position:relative;z-index:30;display:flex;align-items:center;justify-content:space-between;direction:rtl;
   padding:calc(8px + env(safe-area-inset-top)) 12px 8px;
   min-height:60px;flex:none;transition:background var(--trans) var(--ease),border-color var(--trans) var(--ease);
 }
@@ -339,8 +341,8 @@ body.hasBg .composer{background:color-mix(in srgb,var(--surface) 90%,transparent
 #scrim{position:fixed;inset:0;background:rgba(0,0,0,.52);z-index:70;display:none;opacity:0;transition:opacity var(--screen) var(--ease)}
 #scrim.open{display:block;opacity:1}
 #drawer{
-  position:fixed;top:0;inset-inline-start:0;height:100dvh;width:min(316px,86vw);
-  background:var(--surface);border-inline-end:1px solid var(--border);z-index:80;
+  position:fixed;top:0;right:0;left:auto;height:100dvh;width:min(316px,86vw);
+  background:var(--surface);border-left:1px solid var(--border);z-index:80;
   transform:translateX(104%);transition:transform var(--screen) var(--ease);
   display:flex;flex-direction:column;overflow:hidden;
 }
@@ -627,7 +629,7 @@ input[type=range]{width:140px;accent-color:var(--acc)}
 
 <section id="landing">
 <div id="landLogo"></div><h1>GOBLE</h1><p class="sub">مساعدك العربي الهادئ والذكي</p>
-<div class="entryBtns" id="entryBtns"><a id="dlBtn" class="btn primary" href="https://github.com/mido-mb/GOBLE/releases/download/v1.4.11/GOBLE.apk">📱 تحميل لأندرويد</a><a id="iosDlBtn" class="btn ghost" href="https://github.com/mido-mb/goble-ipa/releases/download/ios-v1.4.11/GOBLE-unsigned.ipa">🍎 تحميل لآيفون</a><button id="onlineBtn" class="btn ghost">استخدام GOBLE على الإنترنت</button></div><p class="meta">صُنع بواسطة Mido</p>
+<div class="entryBtns" id="entryBtns"><a id="dlBtn" class="btn primary" href="https://github.com/mido-mb/GOBLE/releases/download/v1.4.11/GOBLE.apk"><svg class="btnIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/></svg><span>تحميل لأندرويد</span></a><a id="iosDlBtn" class="btn ghost" href="https://github.com/mido-mb/goble-ipa/releases/download/ios-v1.4.11/GOBLE-unsigned.ipa"><svg class="btnIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span>تحميل لآيفون</span></a><button id="onlineBtn" class="btn ghost">استخدام GOBLE على الإنترنت</button></div><p class="meta">صُنع بواسطة Mido</p>
 </section>
 
 <!-- 60FPS WRITING ENTRANCE (SHOWN WHEN ENTERING ONLINE APP) -->
@@ -648,13 +650,13 @@ input[type=range]{width:140px;accent-color:var(--acc)}
 
   <header id="appHeader">
     <div class="headerActions">
-      <button class="iconBtn" id="themeBtn" aria-label="تبديل السمة" title="السمة"><span class="ms o">light_mode</span></button>
+      <button class="iconBtn" id="menuBtn" aria-label="القائمة" title="القائمة"><span class="ms">menu</span></button>
       <button class="iconBtn" id="newChatTopBtn" aria-label="محادثة جديدة" title="محادثة جديدة"><span class="ms o">edit_square</span></button>
     </div>
     <div class="headerCenter">
       <button id="modelBtn" aria-label="اختر النموذج"><span id="modelLbl">GOBLE سريع</span><span class="chev"><span class="ms sm">keyboard_arrow_down</span></span></button>
     </div>
-    <button class="iconBtn" id="menuBtn" aria-label="القائمة" title="القائمة"><span class="ms">menu</span></button>
+    <button class="iconBtn" id="themeBtn" aria-label="تبديل السمة" title="السمة"><span class="ms o">light_mode</span></button>
     <div class="menu" id="modelMenu"></div>
   </header>
 
